@@ -22,6 +22,7 @@ function logout() {
 
       <nav>
         <router-link to="/inventory">Inventory</router-link>
+        <router-link to="/economy">Economy</router-link>
       </nav>
     </div>
 
