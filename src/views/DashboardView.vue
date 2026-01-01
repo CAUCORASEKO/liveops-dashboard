@@ -2,6 +2,10 @@
 import { useAuthStore } from '../stores/auth.store';
 
 const auth = useAuthStore();
+
+function logout() {
+  auth.logout();
+}
 </script>
 
 <template>
@@ -11,6 +15,14 @@ const auth = useAuthStore();
     <div v-if="auth.user">
       <p><strong>Player ID:</strong> {{ auth.user.id }}</p>
       <p><strong>Role:</strong> {{ auth.user.role }}</p>
+
+      <button @click="logout">Logout</button>
+
+      <hr />
+
+      <nav>
+        <router-link to="/inventory">Inventory</router-link>
+      </nav>
     </div>
 
     <p v-else>Not authenticated</p>
